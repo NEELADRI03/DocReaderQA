@@ -69,5 +69,7 @@ jobs:
         run: npm run format:check
       - name: Type check (tsc)
         run: npm run typecheck
+      - name: Tests (vitest)
+        run: npm test
       - name: Build (vite)
         run: npm run build

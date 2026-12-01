@@ -148,7 +148,7 @@ cd ..
 | Lint | `ruff check .` | `npm run lint` |
 | Fix formatting | `ruff format .` | `npm run format` |
 | Type check | `mypy app tests` | `npm run typecheck` |
-| Tests | `pytest` | (none yet) |
+| Tests | `pytest` | `npm test` |
 
 The database tests in `tests/test_db.py` are skipped unless `TEST_DATABASE_URL` is set. They need a database whose name ends in `_test`; create it once and point the tests at it:
 
