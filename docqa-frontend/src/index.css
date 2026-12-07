@@ -1,4 +1,4 @@
-:root {
+/* :root {
   font-family: system-ui, 'Segoe UI', Roboto, 'Open Sans', sans-serif;
 }
 
@@ -10,4 +10,6 @@ body {
 label {
   display: block;
   margin-bottom: 0.75rem;
-}
+} */
+
+@import 'tailwindcss';

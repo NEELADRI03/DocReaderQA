@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
+import { Navigate, Outlet, useLocation } from 'react-router'
 
 import { meQuery } from '../lib/auth'
 import { getTokens } from '../lib/tokens'
-import { Navigate, Outlet, useLocation } from 'react-router'
 
 export default function RequireAuth() {
   const location = useLocation()
@@ -15,20 +15,26 @@ export default function RequireAuth() {
   }
 
   if (me.isPending) {
-    return <p role="status">Loading...</p>
-  }
-
-  if (me.isError) {
     return (
-      <div role="alert">
-        <p>{me.error.message}</p>
-        <button type="button" onClick={() => void me.refetch()}>
-          Try Again
+      <p role="status" className="p-8 text-center text-slate-500">
+        Loading…
+      </p>
+    )
+  }
+  if (me.isError) {
+    // A 401 never gets here: the API client has already sent the user to /login
+    return (
+      <div role="alert" className="p-8 text-center">
+        <p className="text-slate-700 dark:text-slate-200">{me.error.message}</p>
+        <button
+          type="button"
+          onClick={() => void me.refetch()}
+          className="mt-3 rounded-md border border-slate-300 px-3 py-1 text-sm hover:bg-slate-100"
+        >
+          Try again
         </button>
       </div>
     )
   }
   return <Outlet />
 }
-
-// 911409808411
